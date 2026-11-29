@@ -1,20 +1,12 @@
 import { prisma } from "../database/prisma";
-import { type ArquivoSchema } from "@model/dao";
+import { UpdateArquivoSchema, type ArquivoSchema } from "@model/dao";
 import { localArqu, Prisma, TipoArqui, TipoFile } from "generated/prisma/client";
 
 export class arquivo {
   async CreateFile(datas: ArquivoSchema) {
     try {
       const result = await prisma.arquivo.create({
-        data: {
-          filename: datas.filename,
-          urlfile: datas.urlfile,
-          dataFile: datas.dataFile,
-          local: datas.local,
-          tipoArqui: datas.tipoArqui,
-          tipoFile: datas.tipoFile,
-          imovelId: datas.imovelId,
-        },
+        data: datas
       });
 
       return result;
@@ -73,11 +65,11 @@ export class arquivo {
     }
   }
 
-  async deleteFilesBy(imovelId: number) {
+  async deleteFilesBy(idArquivo: number) {
     try {
       const result = await prisma.arquivo.deleteMany({
         where: {
-          imovelId: imovelId,
+          idArquivo: idArquivo,
         },
       });
 
@@ -94,21 +86,12 @@ export class arquivo {
   }
 
   async updateFile(
-    idArquivo: number,
-    dados: {
-      filename: string;
-      urlfile: string;
-      dataFile: Date;
-      local: localArqu;
-      tipoArqui: TipoArqui;
-      tipoFile: TipoFile;
-      imovelId: number;
-    },
+    dados: UpdateArquivoSchema
   ) {
     try {
       const result = await prisma.arquivo.update({
         where: {
-          idArquivo,
+          idArquivo : dados.idArquivo,
         },
         data: dados,
       });

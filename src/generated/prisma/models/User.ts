@@ -200,7 +200,7 @@ export type UserGroupByOutputType = {
   nome: string
   email: string | null
   senha: string | null
-  localizacao: string
+  localizacao: string | null
   contacto: number
   role: $Enums.Role
   _count: UserCountAggregateOutputType | null
@@ -233,7 +233,7 @@ export type UserWhereInput = {
   nome?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringNullableFilter<"User"> | string | null
   senha?: Prisma.StringNullableFilter<"User"> | string | null
-  localizacao?: Prisma.StringFilter<"User"> | string
+  localizacao?: Prisma.StringNullableFilter<"User"> | string | null
   contacto?: Prisma.IntFilter<"User"> | number
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   arquivos?: Prisma.ArquivoListRelationFilter
@@ -247,7 +247,7 @@ export type UserOrderByWithRelationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   senha?: Prisma.SortOrderInput | Prisma.SortOrder
-  localizacao?: Prisma.SortOrder
+  localizacao?: Prisma.SortOrderInput | Prisma.SortOrder
   contacto?: Prisma.SortOrder
   role?: Prisma.SortOrder
   arquivos?: Prisma.ArquivoOrderByRelationAggregateInput
@@ -265,7 +265,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   nome?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringNullableFilter<"User"> | string | null
   senha?: Prisma.StringNullableFilter<"User"> | string | null
-  localizacao?: Prisma.StringFilter<"User"> | string
+  localizacao?: Prisma.StringNullableFilter<"User"> | string | null
   contacto?: Prisma.IntFilter<"User"> | number
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   arquivos?: Prisma.ArquivoListRelationFilter
@@ -279,7 +279,7 @@ export type UserOrderByWithAggregationInput = {
   nome?: Prisma.SortOrder
   email?: Prisma.SortOrderInput | Prisma.SortOrder
   senha?: Prisma.SortOrderInput | Prisma.SortOrder
-  localizacao?: Prisma.SortOrder
+  localizacao?: Prisma.SortOrderInput | Prisma.SortOrder
   contacto?: Prisma.SortOrder
   role?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -297,7 +297,7 @@ export type UserScalarWhereWithAggregatesInput = {
   nome?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   senha?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  localizacao?: Prisma.StringWithAggregatesFilter<"User"> | string
+  localizacao?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   contacto?: Prisma.IntWithAggregatesFilter<"User"> | number
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
 }
@@ -306,7 +306,7 @@ export type UserCreateInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoCreateNestedManyWithoutUserInput
@@ -320,7 +320,7 @@ export type UserUncheckedCreateInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedCreateNestedManyWithoutUserInput
@@ -333,7 +333,7 @@ export type UserUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUpdateManyWithoutUserNestedInput
@@ -347,7 +347,7 @@ export type UserUncheckedUpdateInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedUpdateManyWithoutUserNestedInput
@@ -361,7 +361,7 @@ export type UserCreateManyInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
 }
@@ -370,7 +370,7 @@ export type UserUpdateManyMutationInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
@@ -380,7 +380,7 @@ export type UserUncheckedUpdateManyInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
 }
@@ -525,7 +525,7 @@ export type UserCreateWithoutImoveisInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoCreateNestedManyWithoutUserInput
@@ -538,7 +538,7 @@ export type UserUncheckedCreateWithoutImoveisInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedCreateNestedManyWithoutUserInput
@@ -566,7 +566,7 @@ export type UserUpdateWithoutImoveisInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUpdateManyWithoutUserNestedInput
@@ -579,7 +579,7 @@ export type UserUncheckedUpdateWithoutImoveisInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedUpdateManyWithoutUserNestedInput
@@ -591,7 +591,7 @@ export type UserCreateWithoutArquivosInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   mensagens?: Prisma.MensagemCreateNestedManyWithoutUserInput
@@ -604,7 +604,7 @@ export type UserUncheckedCreateWithoutArquivosInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   mensagens?: Prisma.MensagemUncheckedCreateNestedManyWithoutUserInput
@@ -632,7 +632,7 @@ export type UserUpdateWithoutArquivosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   mensagens?: Prisma.MensagemUpdateManyWithoutUserNestedInput
@@ -645,7 +645,7 @@ export type UserUncheckedUpdateWithoutArquivosInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   mensagens?: Prisma.MensagemUncheckedUpdateManyWithoutUserNestedInput
@@ -657,7 +657,7 @@ export type UserCreateWithoutMensagensInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoCreateNestedManyWithoutUserInput
@@ -670,7 +670,7 @@ export type UserUncheckedCreateWithoutMensagensInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedCreateNestedManyWithoutUserInput
@@ -698,7 +698,7 @@ export type UserUpdateWithoutMensagensInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUpdateManyWithoutUserNestedInput
@@ -711,7 +711,7 @@ export type UserUncheckedUpdateWithoutMensagensInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedUpdateManyWithoutUserNestedInput
@@ -723,7 +723,7 @@ export type UserCreateWithoutInteressesInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoCreateNestedManyWithoutUserInput
@@ -736,7 +736,7 @@ export type UserUncheckedCreateWithoutInteressesInput = {
   nome: string
   email?: string | null
   senha?: string | null
-  localizacao: string
+  localizacao?: string | null
   contacto: number
   role: $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedCreateNestedManyWithoutUserInput
@@ -764,7 +764,7 @@ export type UserUpdateWithoutInteressesInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUpdateManyWithoutUserNestedInput
@@ -777,7 +777,7 @@ export type UserUncheckedUpdateWithoutInteressesInput = {
   nome?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senha?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  localizacao?: Prisma.StringFieldUpdateOperationsInput | string
+  localizacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   contacto?: Prisma.IntFieldUpdateOperationsInput | number
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   arquivos?: Prisma.ArquivoUncheckedUpdateManyWithoutUserNestedInput
@@ -892,7 +892,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     nome: string
     email: string | null
     senha: string | null
-    localizacao: string
+    localizacao: string | null
     contacto: number
     role: $Enums.Role
   }, ExtArgs["result"]["user"]>

@@ -7,10 +7,18 @@ export class Leads {
 
   async createLeads(datas: CreateInteresse ) {
     try {
+      const leadId = await prisma.user.create({
+        data: {
+          nome: datas.nome,
+          email: datas.email,
+          contacto: datas.contacto,
+          role : "Leads"
+        }
+      })
       const result = await prisma.interesse.create({
         data: {
           imovelId: datas.imovelId,
-          leadId: datas.leadId,
+          leadId: leadId.idUser,
           observacoes : datas.observacoes,
           dataInteresse: datas.dataInteresse
         },

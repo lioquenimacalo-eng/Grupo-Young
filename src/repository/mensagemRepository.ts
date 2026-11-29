@@ -6,12 +6,20 @@ export class Mensagem {
 
   async CreateMensages(datas: CreateMensagem) {
     try {
+      const userId = await prisma.user.create({
+        data: {
+          nome: datas.nome,
+          email:  datas.email,
+          contacto: datas.contacto,
+          role: "Parceiro"
+        }
+      })
       const result = await prisma.mensagem.create({
         data: {
           texto: datas.texto,
           dataMensagem: datas.dataMensagem,
           estado: datas.estado,
-          userId: datas.userId,
+          userId: userId.idUser,
         },
       });
 

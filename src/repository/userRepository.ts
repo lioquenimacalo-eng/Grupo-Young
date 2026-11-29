@@ -12,7 +12,7 @@ export class usersYoung {
           email: datas.email,
           contacto: datas.contacto,
           localizacao: datas.localizacao,
-          role: datas.role,
+          role: "Corretor",
         },
       });
 
@@ -38,8 +38,7 @@ export class usersYoung {
           nome: datas.nome,
           email: datas.email,
           contacto: datas.contacto,
-          localizacao: datas.localizacao,
-          role: datas.role,
+          localizacao: datas.localizacao
         },
       });
 

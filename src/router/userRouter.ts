@@ -3,238 +3,177 @@ import { UserController } from "../controller/userController";
 import { FastifyTypeInstance } from "types/types";
 import { verifyJWT } from "util/autenticar";
 
+// Schema reutilizável para os campos multipart
+const campoMultipart = z.object({
+  value: z.string().optional(),
+}).optional();
+
+// Resposta padrão
+const respostaPadrao = z.object({
+  success: z.boolean(),
+  message: z.string(),
+});
+
+// Resposta de dados
+const respostaDados = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  data: z.any(),
+});
+
 export async function userRouter(app: FastifyTypeInstance) {
   const controllUser = new UserController();
 
-  // Criar membro
-  app.post(
-    "/createUser",
-    {
-      schema: {
-        tags: ["Users"],
-        description: "Create a new user",
 
-        body: z.object({
-          nomeMembro: z.string().min(2, "Insira o 1ª e o Ultimo nome!"),
-          contacto: z.number(),
-          centroId: z.number().min(1, "Selecione um centro valido!"),
-          cargo: z.string().min(1, "Escolha um cargo existente!").optional(),
-          nivel: z.string().min(1, "O nivel selecionado está incorrecto!"),
-          promessado: z.string().max(3),
+// =====================================================
+// 1. CRIAR CORRECTOR
+// =====================================================
+
+app.post(
+  "/createUser",
+  {
+    schema: {
+      description: "Cadastrar um novo corrector",
+      tags: ["Correctores"],
+
+      consumes: ["multipart/form-data"],
+
+      body: z.object({
+        nome: campoMultipart,
+        email: campoMultipart,
+        contacto: campoMultipart,
+        localizacao: campoMultipart,
+        arquivo: z.any(),
+      }),
+
+      response: {
+        201: respostaDados,
+        400: respostaPadrao,
+        413: respostaPadrao,
+        422: z.object({
+          success: z.boolean(),
+          message: z.string(),
+          errors: z.any().optional(),
         }),
-
-        response: {
-          201: z.object({
-            idMejista: z.number(),
-            nomeMembro: z.string(),
-            email: z.string().nullable(),
-            senha: z.string().nullable(),
-            numeroMembro: z.string(),
-            contacto: z.number(),
-            cargo: z.string().optional(),
-            centroId: z.number(),
-            nivel: z.string(),
-            role: z.string(),
-          }),
-
-          404: z.object({
-            message: z.string(),
-          }),
-
-          500: z.object({
-            message: z.string(),
-          }),
-        },
+        500: respostaPadrao,
       },
     },
+  },
+  async (req, res) => controllUser.createUser(req, res),
+);
 
-    async (req, res) => controllUser.createUser(req, res),
-  );
+// =====================================================
+// 2. ATUALIZAR CORRECTOR
+// =====================================================
 
-  // Atualizar membro
-  app.put(
-    "/updateMember",
-    {
-      // preHandler: verifyJWT,
-      schema: {
-        description: "Atualizar membro",
-        tags: ["Users"],
-        body: z.object({
-          idMejista: z.number().min(1, "Id do mejista invalido"),
-          nomeMembro: z.string().min(2, "Insira o 1ª e o Ultimo nome!").optional(),
-          contacto: z.number().min(9, "Quantidade de números invalidos! ").optional(),
-          centroId: z.number().min(1, "Selecione um centro valido!").optional(),
-          cargo: z.string().min(1, "Escolha um cargo existente!").optional(),
-          nivel: z.string().min(1, "O nivel selecionado está incorrecto!").optional(),
-          promessado: z
-            .enum(["Sim", "Não"], {
-              message: "Selecione uma opção!",
-            })
-            .optional(),
+app.put(
+  "/updateUser/:idUser",
+  {
+    schema: {
+      description: "Atualizar dados e arquivos do corrector",
+      tags: ["Correctores"],
+
+      consumes: ["multipart/form-data"],
+
+      params: z.object({
+        idUser: z.coerce.number().min(1, "ID do corrector inválido"),
+      }),
+
+      body: z.object({
+        nome: campoMultipart,
+        email: campoMultipart,
+        contacto: campoMultipart,
+        localizacao: campoMultipart,
+
+        // IDs dos arquivos que serão substituídos
+        idArquivo: z.any().optional(),
+
+        // Novos arquivos
+        arquivo: z.any().optional(),
+      }),
+
+      response: {
+        200: respostaDados,
+        400: respostaPadrao,
+        403: respostaPadrao,
+        404: respostaPadrao,
+        413: respostaPadrao,
+        422: z.object({
+          success: z.boolean(),
+          message: z.string(),
+          errors: z.any().optional(),
         }),
-        response: {
-          200: z.object({
-            idMejista: z.number(),
-            nomeMembro: z.string(),
-            email: z.null(),
-            senha: z.null(),
-            numeroMembro: z.string(),
-            contacto: z.number(),
-            cargo: z.string(),
-            centroId: z.number(),
-            nivel: z.string(),
-            role: z.string(),
-          }),
-        },
+        500: respostaPadrao,
       },
     },
-    async (req, res) => controllUser.updateUser(req, res),
-  );
+  },
+  async (req, res) => controllUser.updateUser(req, res),
+);
 
-  // Buscar membro por ID
-  app.get(
-    "/findByID/:idMejista",
-    {
-      // preHandler: verifyJWT,
-      schema: {
-        description: "Buscar membro por Id",
-        tags: ["Users"],
-        params: z.object({
-          idMejista: z.coerce.number().min(1, "Selecione uma paroquia valida!"),
-        }),
-        response: {
-          200: z.object({
-            idMejista: z.number(),
-            nomeMembro: z.string(),
-            email: z.string().nullable(),
-            senha: z.string().nullable(),
-            nivel: z.string(),
-            role: z.string(),
-            cargo: z.string().optional(),
-            numeroMembro: z.string(),
-            contacto: z.number(),
-            centroId: z.number(),
-            centro: z.object({
-              idCentrosParoquias: z.number(),
-              nomeCentro: z.string(),
-              quota: z.number(),
-              paroquiaId: z.number(),
-              paroquia: z.object({
-                idParoquia: z.number(),
-                nomeParoquia: z.string(),
-              }),
-            }),
-          }),
-        },
+// =====================================================
+// 3. BUSCAR CORRECTOR POR ID
+// =====================================================
+
+app.get(
+  "/findByID/:idUser",
+  {
+    schema: {
+      description: "Buscar corrector por ID",
+      tags: ["Correctores"],
+
+      params: z.object({
+        idUser: z.coerce.number().min(1, "ID do corrector inválido"),
+      }),
+
+      response: {
+        200: respostaDados,
+        404: respostaPadrao,
+        500: respostaPadrao,
       },
     },
-    async (req, res) => controllUser.getById(req, res),
-  );
+  },
+  async (req, res) => controllUser.getById(req, res),
+);
 
-  // Buscar todos os membros
-  app.get(
-    "/findMany",
-    {
-      // preHandler: verifyJWT,
-      schema: {
-        description: "Listar todos os membros",
-        tags: ["Users"],
-        response: {
-          200: z.array(
-            z.object({
-              idMejista: z.number(),
-              nomeMembro: z.string(),
-              email: z.string().nullable(),
-              senha: z.string().nullable(),
-              nivel: z.string(),
-              role: z.string(),
-              cargo: z.string(),
-              numeroMembro: z.string(),
-              contacto: z.number(),
-              promessado: z.string(),
-              centroId: z.number(),
+// =====================================================
+// 4. LISTAR TODOS OS CORRECTORES
+// =====================================================
 
-              centro: z.object({
-                idCentrosParoquias: z.number(),
-                nomeCentro: z.string(),
-                paroquiaId: z.number(),
-                tipo: z.string(),
-                paroquias: z
-                  .object({
-                    nomeParoquia: z.string(),
-                  })
-                  .optional(),
-              }),
-            }),
-          ),
-        },
+app.get(
+  "/findMany",
+  {
+    schema: {
+      description: "Listar todos os correctores",
+      tags: ["Correctores"],
+
+      response: {
+        200: respostaDados,
+        500: respostaPadrao,
       },
     },
-    async (req, res) => controllUser.getMany(req, res),
-  );
+  },
+  async (req, res) => controllUser.getMany(req, res),
+);
 
-  // Deletar membro
-  app.delete(
-    "/deleteMember",
-    {
-      // preHandler: verifyJWT,
-      schema: {
-        description: "Deletar membro por Id",
-        tags: ["Users"],
-        body: z.object({ idMejista: z.coerce.number().min(1, "User Id invalido") }),
-        response: {
-          200: z.object({
-            message: z.string(),
-          }),
-        },
+// =====================================================
+// 5. ELIMINAR CORRECTOR
+// =====================================================
+
+app.delete(
+  "/deleteUser/:idUser",
+  {
+    schema: {
+      description: "Eliminar corrector por ID",
+      tags: ["Correctores"],
+      response: {
+        200: respostaPadrao,
+        404: respostaPadrao,
+        500: respostaPadrao,
       },
     },
-    async (req, res) => controllUser.deleteUser(req, res),
-  );
+  },
+  async (req, res) => controllUser.deleteUser(req, res),
+);
 
-  // // Login Admin
-  // app.post(
-  //   "/login",
-  //   {
-  //     schema: {
-  //       description: "Login Admin",
-  //       tags: ["Users"],
-  //       body: z.object({
-  //         email: z.email().min(1, "Email do administrador Invalido!"),
-  //         password: z.string().min(1, "Senha do Admin é necessária!"),
-  //       }),
-  //       response: {
-  //         200: z.object({
-  //           token: z.string(),
-  //           message: z.boolean(),
-  //         }),
-  //       },
-  //     },
-  //   },
-  //   async (req, res) => controllUser.LoginUser(req, res),
-  // );
 
-  // Dashboard
-  // app.get(
-  //   "/dashboard",
-  //   {
-  //     schema: {
-  //       description: "DashBoard",
-  //       tags: ["Users"],
-  //       response: {
-  //         200: z.object({
-  //           totalUsuario: z.number(),
-  //           totalParoquia: z.number(),
-  //           totalCentros: z.number(),
-  //           totalUsuarioPromessados: z.number(),
-  //           totalUsuarioNaoPromessados: z.number(),
-  //         }),
-  //       },
-  //     },
-  //   },
-  //   async (req, res) => controllUser.dashboard(req, res),
-  // );
-
-  // //Alterar dados admin
-  // app.put("/updateAdmin/:local", async (req, res) => controllUser.updateAdmin(req, res));
 }

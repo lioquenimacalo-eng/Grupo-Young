@@ -72,7 +72,8 @@ export type Role = (typeof Role)[keyof typeof Role]
 
 export const localArqu = {
   IMOVEL: 'IMOVEL',
-  MESSAGEM: 'MESSAGEM'
+  MESSAGEM: 'MESSAGEM',
+  USER: 'USER'
 } as const
 
 export type localArqu = (typeof localArqu)[keyof typeof localArqu]

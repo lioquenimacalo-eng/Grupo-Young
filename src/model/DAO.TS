@@ -33,11 +33,8 @@ export const CreateTypeUser = z.object({
   email: z.string().email("Email inválido."),
   senha: z.string().min(6, "A senha deve ter no mínimo 6 caracteres.").optional(),
   localizacao: z.string().min(2, "Localização em falta."),
-  contacto: z.number().min(9, "Número de contacto inválido."),
-  role: z.nativeEnum(Role, {
-    message: "Selecione um tipo de utilizador válido.",
-  }),
-});
+  contacto: z.coerce.number().min(10, "Número de contacto inválido."),
+ });
 
 export type CreateUser = z.infer<typeof CreateTypeUser>;
 
@@ -47,8 +44,7 @@ export const UpdateTypeUser = z.object({
   email: z.string().email("Email inválido.").optional(),
   senha: z.string().min(6, "A senha deve ter no mínimo 6 caracteres.").optional(),
   localizacao: z.string().min(2, "Localização inválida.").optional(),
-  role: z.nativeEnum(Role).optional(),
-  contacto: z.number().min(9, "Número de contacto inválido.").optional(),
+  contacto: z.coerce.number().min(10, "Número de contacto inválido.").optional(),
 });
 
 export type UpdateUser = z.infer<typeof UpdateTypeUser>;
@@ -60,12 +56,14 @@ export type UpdateUser = z.infer<typeof UpdateTypeUser>;
 export const LoginTypeUser = z.object({
   email: z.string().email("Email inserido inválido!"),
   senha: z.string().min(1, "Senha obrigatória!"),
+  contacto: z.number().min(9, "Número de contacto inválido.").optional(),
+  idUser: z.coerce.number().min(1, "ID inválido.").optional(),
 });
 
 export type LoginUser = z.infer<typeof LoginTypeUser>;
 
 // ======================================================
-// IMOVEIS 
+// IMOVEIS
 // ======================================================
 
 export const CreateTypeImovel = z.object({
@@ -98,7 +96,10 @@ export const UpdateTypeImovel = z.object({
   localizacao: z.string().min(2).optional(),
   quartos: z.coerce.number().int().min(0).optional(),
   wc: z.coerce.number().int().min(0).optional(),
-  dataImovel: z.coerce.date().default(() => new Date()).optional(),
+  dataImovel: z.coerce
+    .date()
+    .default(() => new Date())
+    .optional(),
   tipoImovel: z.nativeEnum(TipoImovel).optional(),
   finalidade: z.nativeEnum(Finalidade).optional(),
   statusUpload: z.nativeEnum(TipoStatus).optional(),
@@ -112,7 +113,9 @@ export type UpdateImovel = z.infer<typeof UpdateTypeImovel>;
 // ======================================================
 
 export const CreateTypeInteresse = z.object({
-  leadId: z.coerce.number().min(1, "Selecione um lead válido."),
+  nome: z.string().min(2, "Nome inválido."),
+  email: z.string().email("Email inválido."),
+  contacto: z.number().min(9, "Número de contacto inválido."),
   imovelId: z.coerce.number().min(1, "Selecione um imóvel válido."),
   observacoes: z.nativeEnum(Observacoes).default(Observacoes.PENDENTE),
   dataInteresse: z.coerce.date().default(() => new Date()),
@@ -135,6 +138,9 @@ export type UpdateInteresse = z.infer<typeof UpdateTypeInteresse>;
 // ======================================================
 
 export const CreateTypeMensagem = z.object({
+  nome: z.string().min(2, "Nome inválido."),
+  email: z.string().email("Email inválido."),
+  contacto: z.number().min(9, "Número de contacto inválido."),
   texto: z.string().min(1, "A mensagem não pode estar vazia."),
   dataMensagem: z.coerce.date().default(() => new Date()),
   estado: z.nativeEnum(MensageStatus).default(MensageStatus.ENTREGUE),
@@ -170,25 +176,39 @@ export const arquivoType = z.object({
     message: "Selecione Imagem ou Vídeo.",
   }),
   imovelId: z.coerce.number().min(1).optional(),
+  userId: z.coerce.number().min(1).optional(),
 });
 
 export type ArquivoSchema = z.infer<typeof arquivoType>;
+
+export const updateTypearquivo = z.object({
+  idArquivo: z.coerce.number().min(1, "ID inválido.").optional(),
+  filename: z.string().min(1, "Nome do ficheiro obrigatório.").optional(),
+  urlfile: z.string().min(1, "URL do ficheiro obrigatório.").optional(),
+  dataFile: z.coerce.date().default(() => new Date()).optional(),
+  local: z.nativeEnum(localArqu, {
+    message: "Selecione a localização do arquivo.",
+  }).optional(),
+  tipoArqui: z.nativeEnum(TipoArqui, {
+    message: "Selecione o tipo de arquivo.",
+  }).optional(),
+  tipoFile: z.nativeEnum(TipoFile, {
+    message: "Selecione Imagem ou Vídeo.",
+  }).optional(),
+  imovelId: z.coerce.number().min(1).optional(),
+  userId: z.coerce.number().min(1).optional(),
+});
+
+export type UpdateArquivoSchema = z.infer<typeof updateTypearquivo>;
 
 // ======================================================
 // UPLOAD DE IMAGENS
 // ======================================================
 
-
 export const ficheiroSchema = z.object({
   filename: z.string().min(1, "Nome obrigatório."),
 
-  mimetype: z.enum([
-    "image/jpeg",
-    "image/png",
-    "image/webp",
-    "video/mp4",
-    "video/webm",
-  ]),
+  mimetype: z.enum(["image/jpeg", "image/png", "image/webp", "video/mp4", "video/webm"]),
 
   file: z.any(),
 });
@@ -197,4 +217,3 @@ export const ficheirosSchema = z
   .array(ficheiroSchema)
   .min(1, "Envie pelo menos um ficheiro.")
   .max(15, "Máximo de 15 ficheiros.");
-

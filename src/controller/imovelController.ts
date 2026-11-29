@@ -818,4 +818,5 @@ export class ImoveisController {
       });
     }
   }
+  
 }

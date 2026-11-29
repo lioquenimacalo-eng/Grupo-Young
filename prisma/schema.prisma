@@ -13,7 +13,7 @@ model User {
   nome   String
   email        String?
   senha        String?
-  localizacao  String
+  localizacao  String?
   contacto     Int
   role         Role
   arquivos     Arquivo[]
@@ -121,6 +121,7 @@ enum Role {
 enum localArqu {
   IMOVEL
   MESSAGEM
+  USER
 }
 
 enum TipoArqui {
