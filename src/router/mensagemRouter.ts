@@ -2,10 +2,31 @@ import { FastifyInstance } from "fastify";
 import { mensagemController } from "@controller/mensagemController";
 import z from "zod";
 
-
-export async function centrosRouter(app: FastifyInstance) {
+export async function mensagemRouter(app: FastifyInstance) {
   const controllMensagem = new mensagemController();
 
+  //Create Mensagem
+  app.post(
+    "/CreateMensagem",
+    {
+      schema: {
+        description: "Criar parceiros",
+        tags: ["Mensagem"],
+        body: z.object({
+          nome: z.string().min(2, "Nome inválido."),
+          email: z.string().email("Email inválido."),
+          contacto: z.number().min(9, "Número de contacto inválido."),
+          texto: z.string().min(1, "A mensagem não pode estar vazia."),
+        }),
+        response: {
+          200: z.object({
+            message: z.string(),
+          }),
+        },
+      },
+    },
+    async (req, res) => controllMensagem.createMensagem(req, res),
+  );
 
   // Atualizar Mensagem
   app.put(
@@ -13,13 +34,15 @@ export async function centrosRouter(app: FastifyInstance) {
     {
       // preHandler: verifyJWT,
       schema: {
-        description: "Atualizar um centro existente",
+        description: "Actualizar um centro existente",
         tags: ["Mensagem"],
         body: z.object({
           idMensagem: z.number().min(1, "Id da mensagem é necessário"),
         }),
         response: {
-          200: {message : ""}
+          200: z.object({
+            message: z.string(),
+          }),
         },
       },
     },
@@ -35,7 +58,7 @@ export async function centrosRouter(app: FastifyInstance) {
         description: "Buscar mensagem por Id",
         tags: ["Mensagem"],
         params: z.object({
-          idCentrosParoquias: z.string().min(1, "Id mensagem invalido digite um id valido"),
+          idMensagem: z.string().min(1, "Id mensagem invalido digite um id valido"),
         }),
         response: {
           200: z.object({
@@ -61,13 +84,13 @@ export async function centrosRouter(app: FastifyInstance) {
         response: {
           200: z.array(
             z.object({
-              idCentrosParoquias: z.number(),
+              idMensagem: z.number(),
               nomeCentro: z.string(),
               coordenador: z.string(),
               paroquia: z.object({
                 idParoquia: z.number(),
                 nomeParoquia: z.string(),
-                quota: z.number()
+                quota: z.number(),
               }),
             }),
           ),
@@ -79,7 +102,7 @@ export async function centrosRouter(app: FastifyInstance) {
 
   // Deletar centro
   app.delete(
-    "/deleteCentros",
+    "/deleteMensagem",
     {
       // preHandler: verifyJWT,
       schema: {
@@ -95,5 +118,4 @@ export async function centrosRouter(app: FastifyInstance) {
     },
     async (req, res) => controllMensagem.deleteMensagem(req, res),
   );
-  
 }

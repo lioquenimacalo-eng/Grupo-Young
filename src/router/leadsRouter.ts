@@ -2,8 +2,36 @@ import { FastifyInstance } from "fastify";
 import { leadsController } from "@controller/leadsController";
 import { z } from "zod";
 
+
+
 export async function leadesRouter(app: FastifyInstance) {
   const controllerLeads = new leadsController();
+
+  // Cadastrar leads
+  app.post(
+    "/createLead",
+    {
+      //preHandler: verifyJWT,
+      schema: {
+        description: "Cadastrar um Lead ",
+        tags: ["Leads"],
+        body: z.object({
+          nome: z.string().min(1, "O nome para ser cadastrado é necessário"),
+          email: z.string().email("Email inválido."),
+          contacto: z.number().min(1, "O contacto do Lead é necessário "),
+          imovelId: z.number().min(1, "O id do imovel é necessário"),
+        }),
+        response: {
+          200: z.object({
+            idParoquia: z.number(),
+            nomeParoquia: z.string(),
+            quota: z.number(),
+          }),
+        },
+      },
+    },
+    async (req, res) => controllerLeads.createLeads(req, res),
+  );
 
   // Atualizar paróquia
   app.put(
@@ -93,5 +121,4 @@ export async function leadesRouter(app: FastifyInstance) {
     },
     async (req, res) => controllerLeads.deleteLead(req, res),
   );
-
 }

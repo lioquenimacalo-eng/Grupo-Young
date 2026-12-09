@@ -19,6 +19,7 @@ export class Imoveis {
           tipoImovel: datas.tipoImovel,
           finalidade: datas.finalidade,
           preco: datas.preco,
+          idUser: 1,
         },
       });
 
@@ -88,7 +89,7 @@ export class Imoveis {
               idArquivo: true,
             },
           },
-        },
+        }, 
       });
 
       return result;

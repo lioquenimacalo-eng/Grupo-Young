@@ -44,6 +44,7 @@
     "i": "^0.3.7",
     "ioredis": "^6.0.0",
     "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.4",
     "redis": "^6.2.1",
     "tsconfig-paths": "^4.2.0",
     "tus-js-client": "^4.3.1",

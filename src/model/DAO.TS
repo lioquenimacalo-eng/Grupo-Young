@@ -144,7 +144,6 @@ export const CreateTypeMensagem = z.object({
   texto: z.string().min(1, "A mensagem não pode estar vazia."),
   dataMensagem: z.coerce.date().default(() => new Date()),
   estado: z.nativeEnum(MensageStatus).default(MensageStatus.ENTREGUE),
-  userId: z.coerce.number().min(1, "Utilizador inválido."),
 });
 
 export type CreateMensagem = z.infer<typeof CreateTypeMensagem>;

@@ -4,7 +4,7 @@ import fastify from "fastify";
 
 import { userRouter } from "@router/userRouter";
 import { leadesRouter } from "@router/leadsRouter";
-// import { centrosRouter } from "@router/centroRouter";
+import { mensagemRouter } from "@router/mensagemRouter";
 import { imoveisRouter } from "@router/imoveisRouter";
 
 import {
@@ -69,9 +69,9 @@ app.register(leadesRouter, {
   prefix: "/leads",
 });
 
-// app.register(centrosRouter, {
-//   prefix: "/centros",
-// });
+app.register(mensagemRouter, {
+  prefix: "/mensagem",
+});
 
 app.register(imoveisRouter, {
   prefix: "/imoveis",

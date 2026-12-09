@@ -593,7 +593,8 @@ export class ImoveisController {
 
               try {
                 // Atualizar o mesmo registo no Prisma
-                arquivoResultado = await this.arquivos.updateFile(arquivoAntigo.idArquivo, {
+                arquivoResultado = await this.arquivos.updateFile({
+                  idArquivo: arquivoAntigo.idArquivo,
                   filename: ficheiro.filename,
                   urlfile: uploadResult.path,
                   dataFile: new Date(),
@@ -687,7 +688,10 @@ export class ImoveisController {
             try {
               if (operacao.arquivoAntigo) {
                 // Restaurar registo antigo no banco
-                await this.arquivos.updateFile(operacao.idArquivo, operacao.arquivoAntigo);
+                await this.arquivos.updateFile({
+                  idArquivo: operacao.idArquivo,
+                  ...operacao.arquivoAntigo,
+                });
               } else {
                 // Arquivo novo: eliminar registo criado
                 await this.arquivos.deleteFile(operacao.idArquivo);

@@ -33,10 +33,17 @@ const adapter = new PrismaMariaDb({
   host: process.env.DATABASE_HOST!,
   port: Number(process.env.DATABASE_PORT),
   user: process.env.DATABASE_USER!,
-  password: process.env.DATABASE_PASSWORD ?? "",
+  password: process.env.DATABASE_PASSWORD!,
   database: process.env.DATABASE_NAME!,
+
+  ssl: {
+    servername: process.env.DATABASE_HOST!, // envia o SNI
+    rejectUnauthorized: true,
+  },
+
   connectionLimit: 5,
 });
+
 
 export const prisma = new PrismaClient({ adapter });
 

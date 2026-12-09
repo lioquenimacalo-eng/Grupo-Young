@@ -1,6 +1,6 @@
 import { FastifyReply, FastifyRequest } from "fastify";
-import {  UpdateTypeMensagem } from "@model/dao";
-import { Mensagem} from "@repository/mensagemRepository";
+import { UpdateTypeMensagem, CreateTypeMensagem } from "@model/dao";
+import { Mensagem } from "@repository/mensagemRepository";
 
 export class mensagemController {
   private Mensagens: Mensagem;
@@ -9,9 +9,24 @@ export class mensagemController {
     this.Mensagens = new Mensagem();
   }
 
+  async createMensagem(req: FastifyRequest, res: FastifyReply) {
+    const data = CreateTypeMensagem.parse(req.body);
+
+    try {
+      const result = await this.Mensagens.CreateMensages(data);
+
+      if (result === null) {
+        return res.status(400).send("Failure to update mensagen if not exists!");
+      }
+
+      return res.status(201).send(result);
+    } catch (error) {
+      return res.status(500).send("Internal error server!" + error);
+    }
+  }
+
   async updateMensagem(req: FastifyRequest, res: FastifyReply) {
-    
-        const data = UpdateTypeMensagem.parse(req.body);
+    const data = UpdateTypeMensagem.parse(req.body);
 
     try {
       const result = await this.Mensagens.UpdateMensages(data);
@@ -44,7 +59,6 @@ export class mensagemController {
         message: "Mensagem eliminada com sucesso",
       });
     } catch (error: any) {
-     
       return res.status(500).send({
         success: false,
         message: "Erro interno no servidor",
@@ -81,4 +95,5 @@ export class mensagemController {
       return res.status(500).send("Internal error server!");
     }
   }
+  
 }

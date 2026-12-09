@@ -9,8 +9,10 @@ export class leadsController {
   constructor() {
     this.Lead = new Leads();
   }
-
+ 
   async createLeads(req: FastifyRequest, res: FastifyReply) {
+
+    
     const data = CreateTypeInteresse.parse(req.body);
 
     try {
@@ -19,6 +21,8 @@ export class leadsController {
       if (!result) {
         return res.status(200).send("Failure to create Leads if exists!");
       }
+
+      console.log(result);
 
       return res.status(201).send(result);
     } catch (error) {

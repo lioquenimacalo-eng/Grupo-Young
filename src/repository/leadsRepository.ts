@@ -7,6 +7,10 @@ export class Leads {
 
   async createLeads(datas: CreateInteresse ) {
     try {
+<<<<<<< HEAD
+=======
+      console.log(datas)
+>>>>>>> e118f88 (Banco de dados colocado na nuvem)
       const leadId = await prisma.user.create({
         data: {
           nome: datas.nome,
@@ -14,7 +18,11 @@ export class Leads {
           contacto: datas.contacto,
           role : "Leads"
         }
+<<<<<<< HEAD
       })
+=======
+      }) 
+>>>>>>> e118f88 (Banco de dados colocado na nuvem)
       const result = await prisma.interesse.create({
         data: {
           imovelId: datas.imovelId,
@@ -26,7 +34,8 @@ export class Leads {
 
        return result;
     } catch (error) {
-      throw new Error("Error to create Paroquia!");
+      console.error(error)
+      throw new Error("Error to create Lead!");
     }
   }
 
