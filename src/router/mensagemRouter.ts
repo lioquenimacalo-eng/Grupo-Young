@@ -1,6 +1,43 @@
 import { FastifyInstance } from "fastify";
 import { mensagemController } from "@controller/mensagemController";
 import z from "zod";
+import type { TextDecoderStream } from "stream/web";
+
+const ArquivoSchema = z.object({
+  idArquivo: z.number(),
+  filename: z.string(),
+  urlfile: z.string(),
+  dataFile: z.coerce.date(),
+  local: z.string(),
+  tipoArqui: z.string(),
+  tipoFile: z.string(),
+  mensagemId: z.number().nullable(),
+});
+
+const campoMultipart = z
+  .object({
+    value: z.string().optional(),
+  })
+  .optional();
+
+const campoMultipartCont = z
+  .object({
+    value: z.coerce.number().optional(),
+  })
+  .optional();
+
+// Resposta padrão
+const respostaPadrao = z.object({
+  success: z.boolean(),
+  message: z.string(),
+});
+
+// Resposta de dados
+const respostaDados = z.object({
+  success: z.boolean(),
+  message: z.string(),
+  data: z.any(),
+});
 
 export async function mensagemRouter(app: FastifyInstance) {
   const controllMensagem = new mensagemController();
@@ -13,15 +50,22 @@ export async function mensagemRouter(app: FastifyInstance) {
         description: "Criar parceiros",
         tags: ["Mensagem"],
         body: z.object({
-          nome: z.string().min(2, "Nome inválido."),
-          email: z.string().email("Email inválido."),
-          contacto: z.number().min(9, "Número de contacto inválido."),
-          texto: z.string().min(1, "A mensagem não pode estar vazia."),
+          nome: campoMultipart,
+          email: campoMultipart,
+          contacto: campoMultipartCont,
+          texto: campoMultipart,
+          arquivo: z.any(),
         }),
         response: {
-          200: z.object({
+          201: respostaDados,
+          400: respostaPadrao,
+          413: respostaPadrao,
+          422: z.object({
+            success: z.boolean(),
             message: z.string(),
+            errors: z.any().optional(),
           }),
+          500: respostaPadrao,
         },
       },
     },
@@ -61,12 +105,15 @@ export async function mensagemRouter(app: FastifyInstance) {
           idMensagem: z.string().min(1, "Id mensagem invalido digite um id valido"),
         }),
         response: {
-          200: z.object({
-            idCentrosParoquias: z.number(),
-            nomeCentro: z.string(),
-            coordenador: z.string().optional(),
-            paroquia: z.number().optional(),
+          201: respostaDados,
+          400: respostaPadrao,
+          413: respostaPadrao,
+          422: z.object({
+            success: z.boolean(),
+            message: z.string(),
+            errors: z.any().optional(),
           }),
+          500: respostaPadrao,
         },
       },
     },
@@ -82,18 +129,15 @@ export async function mensagemRouter(app: FastifyInstance) {
         description: "Listar todas as mensagens",
         tags: ["Mensagem"],
         response: {
-          200: z.array(
-            z.object({
-              idMensagem: z.number(),
-              nomeCentro: z.string(),
-              coordenador: z.string(),
-              paroquia: z.object({
-                idParoquia: z.number(),
-                nomeParoquia: z.string(),
-                quota: z.number(),
-              }),
-            }),
-          ),
+          201: respostaDados,
+          400: respostaPadrao,
+          413: respostaPadrao,
+          422: z.object({
+            success: z.boolean(),
+            message: z.string(),
+            errors: z.any().optional(),
+          }),
+          500: respostaPadrao,
         },
       },
     },
@@ -102,17 +146,17 @@ export async function mensagemRouter(app: FastifyInstance) {
 
   // Deletar centro
   app.delete(
-    "/deleteMensagem",
+    "/deleteMensagem/:idMensagem",
     {
       // preHandler: verifyJWT,
       schema: {
         description: "Deletar mensagem por Id",
         tags: ["Mensagem"],
-        body: z.object({ idMensagem: z.coerce.number().min(1, "Mensagem Id invalido") }),
+        params: z.object({ idMensagem: z.coerce.number().min(1, "Mensagem Id invalido") }),
         response: {
-          200: z.object({
-            message: z.string(),
-          }),
+          200: respostaPadrao,
+          404: respostaPadrao,
+          500: respostaPadrao,
         },
       },
     },

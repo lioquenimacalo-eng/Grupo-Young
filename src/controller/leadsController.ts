@@ -2,17 +2,14 @@ import { FastifyReply, FastifyRequest } from "fastify";
 import { Leads } from "@repository/leadsRepository";
 import { CreateTypeInteresse, UpdateTypeInteresse } from "@model/dao";
 
-
 export class leadsController {
   private Lead: Leads;
 
   constructor() {
     this.Lead = new Leads();
   }
- 
-  async createLeads(req: FastifyRequest, res: FastifyReply) {
 
-    
+  async createLeads(req: FastifyRequest, res: FastifyReply) {
     const data = CreateTypeInteresse.parse(req.body);
 
     try {
@@ -48,7 +45,7 @@ export class leadsController {
   }
 
   async deleteLead(req: FastifyRequest, res: FastifyReply) {
-    const id = Number((req.body as any).idLead);
+    const id = Number((req.params as any).idLeads);
 
     try {
       const result = await this.Lead.deleteLeads(Number(id));
@@ -64,18 +61,44 @@ export class leadsController {
   }
 
   async getLeadById(req: FastifyRequest, res: FastifyReply) {
-    const id = Number((req.params as any).idLead);
-
     try {
-      const result = await this.Lead.findByIdLeads(Number(id));
+      const id = Number((req.params as any).idLeads);
 
-      if (result === null) {
-        return res.status(400).send("Failure to get Lead by id !");
+      const result = await this.Lead.findByIdLeads(id);
+
+      if (!result) {
+        return res.status(404).send({
+          message: "Interesse não encontrado",
+        });
       }
 
-      return res.status(200).send(result);
+      // Converter datas para strings ISO
+      const response = {
+        ...result,
+
+        dataInteresse: result.dataInteresse.toISOString(),
+
+        imovel: {
+          ...result.imovel,
+
+          arquivos: result.imovel.arquivos.map((arquivo) => ({
+            ...arquivo,
+            dataFile: arquivo.dataFile.toISOString(),
+          })),
+        },
+      };
+
+   
+
+      return res.status(200).send(response);
     } catch (error) {
-      return res.status(500).send("Internal error server!");
+      // console.error("ERRO AO BUSCAR INTERESSE:");
+
+      // console.error(error);
+
+      return res.status(500).send({
+        message: "Erro interno ao buscar interesse",
+      });
     }
   }
 
@@ -83,9 +106,13 @@ export class leadsController {
     try {
       const result = await this.Lead.findManyLeads();
 
-      if (result === null) {
-        return res.status(400).send("Failure to get paroquia !");
+      if (!result || result.length === 0) {
+        return res.status(404).send({
+          message: "Interesse não encontrado",
+        });
       }
+
+      console.log(result);
 
       return res.status(200).send(result);
     } catch (error) {

@@ -124,7 +124,6 @@ export async function imoveisRouter(app: FastifyTypeInstance) {
           wc: Wc,
           tipoImovel: tipoImovel,
           finalidade: finalidade,
-          estado: estado,
           arquivo: z.any(),
         }),
 

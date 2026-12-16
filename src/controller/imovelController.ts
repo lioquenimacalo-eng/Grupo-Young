@@ -110,7 +110,7 @@ export class ImoveisController {
         const uploadResult = await fileUpload(
           "Imoveis",
           result.idImovel,
-          pasta,
+          pasta, 
           ficheiro.filename,
           buffer,
           ficheiro.mimetype,

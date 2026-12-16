@@ -65,6 +65,13 @@ export class Mensagem {
                 email: true,
                 contacto: true
             }
+          },
+          arquivos: {
+            select: {
+              filename: true,
+              urlfile : true,
+              tipoFile : true 
+            }
           }
         },
       });
@@ -82,12 +89,19 @@ export class Mensagem {
   async findManyMensages() {
     try {
         const result = await prisma.mensagem.findMany({
-            include: {
+          include: {
             user: {
               select: {
                 nome: true,
                 email: true,
                 contacto: true,
+              },
+            },
+            arquivos: {
+              select: {
+                filename: true,
+                urlfile: true,
+                tipoFile: true,
               },
             },
           },

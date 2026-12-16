@@ -82,7 +82,7 @@ export const CreateTypeImovel = z.object({
   finalidade: z.nativeEnum(Finalidade, {
     message: "Selecione Venda ou Aluguer.",
   }),
-  estado: z.nativeEnum(status).optional(),
+  estado: z.nativeEnum(status).default("Disponivel").optional(),
 });
 
 export type CreateImovel = z.infer<typeof CreateTypeImovel>;
@@ -176,6 +176,7 @@ export const arquivoType = z.object({
   }),
   imovelId: z.coerce.number().min(1).optional(),
   userId: z.coerce.number().min(1).optional(),
+  mensagemId: z.coerce.number().min(1).optional(),
 });
 
 export type ArquivoSchema = z.infer<typeof arquivoType>;

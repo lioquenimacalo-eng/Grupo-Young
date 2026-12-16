@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import * as tus from "tus-js-client";
 import { createClient } from "@supabase/supabase-js";
@@ -33,26 +32,14 @@ const TUS_ENDPOINT = getTusEndpoint();
 // Configurações de transferência
 const CHUNK_SIZE = 6 * 1024 * 1024;
 
-const RETRY_DELAYS = [
-  0,
-  3000,
-  5000,
-  10000,
-  20000,
-];
+const RETRY_DELAYS = [0, 3000, 5000, 10000, 20000];
 
 // Converter stream para Buffer
-export async function streamToBuffer(
-  stream: NodeJS.ReadableStream
-): Promise<Buffer> {
+export async function streamToBuffer(stream: NodeJS.ReadableStream): Promise<Buffer> {
   const chunks: Buffer[] = [];
 
   for await (const chunk of stream) {
-    chunks.push(
-      Buffer.isBuffer(chunk)
-        ? chunk
-        : Buffer.from(chunk)
-    );
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
   }
 
   return Buffer.concat(chunks);
@@ -63,24 +50,17 @@ async function resumableUpload(
   caminho: string,
   arquivo: Buffer,
   mimetype: string,
-  upsert = false
+  upsert = false,
 ): Promise<void> {
-
   console.log("=================================");
   console.log("A iniciar upload TUS...");
   console.log("Ficheiro:", caminho);
-  console.log(
-    "Tamanho:",
-    (arquivo.length / 1024 / 1024).toFixed(2),
-    "MB"
-  );
+  console.log("Tamanho:", (arquivo.length / 1024 / 1024).toFixed(2), "MB");
 
   return new Promise((resolve, reject) => {
-
     let ultimoProgresso = -1;
 
     const upload = new tus.Upload(arquivo, {
-
       endpoint: TUS_ENDPOINT,
 
       retryDelays: RETRY_DELAYS,
@@ -105,33 +85,21 @@ async function resumableUpload(
       removeFingerprintOnSuccess: true,
 
       onProgress: (bytesUploaded: number, bytesTotal: number) => {
-        const progresso = Math.floor(
-          (bytesUploaded / bytesTotal) * 100
-        );
+        const progresso = Math.floor((bytesUploaded / bytesTotal) * 100);
 
         if (progresso !== ultimoProgresso) {
           ultimoProgresso = progresso;
 
-          console.log(
-            `Upload ${caminho}: ${progresso}%`
-          );
+          console.log(`Upload ${caminho}: ${progresso}%`);
         }
       },
 
-      onChunkComplete: (
-        chunkSize: any,
-        bytesAccepted: any,
-        bytesTotal: any
-      ) => {
-        console.log(
-          `Bloco confirmado: ${bytesAccepted}/${bytesTotal} bytes`
-        );
+      onChunkComplete: (chunkSize: any, bytesAccepted: any, bytesTotal: any) => {
+        console.log(`Bloco confirmado: ${bytesAccepted}/${bytesTotal} bytes`);
       },
 
-      onShouldRetry: (error: { originalResponse: { getStatus: () => any; }; }, retryAttempt: number) => {
-        const status = error.originalResponse
-          ? error.originalResponse.getStatus()
-          : 0;
+      onShouldRetry: (error, retryAttempt) => {
+        const status = error.originalResponse?.getStatus() ?? 0;
 
         // Não repetir erros de autenticação ou validação
         if (
@@ -145,18 +113,13 @@ async function resumableUpload(
           return false;
         }
 
-        console.warn(
-          `Interrupção na transferência. Tentativa ${retryAttempt + 1}`
-        );
+        console.warn(`Interrupção na transferência. Tentativa ${retryAttempt + 1}`, error.message);
 
         return true;
       },
 
       onError: (error: any) => {
-        console.error(
-          "Falha definitiva no upload TUS:",
-          error
-        );
+        console.error("Falha definitiva no upload TUS:", error);
 
         reject(error);
       },
@@ -181,9 +144,8 @@ export async function fileUpload(
   typeFile: string,
   filename: string,
   arquivo: Buffer,
-  mimetype: string
+  mimetype: string,
 ) {
-
   console.log("Bytes recebidos:", arquivo.length);
 
   const extensao = filename.split(".").pop() || "bin";
@@ -192,15 +154,9 @@ export async function fileUpload(
 
   const novoFilename = `${identificador}.${extensao}`;
 
-  const caminho =
-    `${local}/${idLocal}/${typeFile}/${novoFilename}`;
+  const caminho = `${local}/${idLocal}/${typeFile}/${novoFilename}`;
 
-  await resumableUpload(
-    caminho,
-    arquivo,
-    mimetype,
-    false
-  );
+  await resumableUpload(caminho, arquivo, mimetype, false);
 
   return {
     filename: novoFilename,
@@ -210,10 +166,7 @@ export async function fileUpload(
 
 // Gerar URL temporária
 export async function getFileUrl(caminho: string) {
-
-  const { data, error } = await supabase.storage
-    .from(bucket)
-    .createSignedUrl(caminho, 60 * 60);
+  const { data, error } = await supabase.storage.from(bucket).createSignedUrl(caminho, 60 * 60);
 
   if (error) {
     console.error("Erro ao gerar URL:", error);
@@ -225,10 +178,7 @@ export async function getFileUrl(caminho: string) {
 
 // Eliminar ficheiro
 export async function deleteFile(path: string) {
-
-  const { data, error } = await supabase.storage
-    .from(bucket)
-    .remove([path]);
+  const { data, error } = await supabase.storage.from(bucket).remove([path]);
 
   if (error) {
     console.error("Erro ao eliminar arquivo:", error);
@@ -239,18 +189,8 @@ export async function deleteFile(path: string) {
 }
 
 // Atualizar ficheiro utilizando TUS
-export async function updateFile(
-  path: string,
-  arquivo: Buffer,
-  mimetype: string
-) {
-
-  await resumableUpload(
-    path,
-    arquivo,
-    mimetype,
-    true
-  );
+export async function updateFile(path: string, arquivo: Buffer, mimetype: string) {
+  await resumableUpload(path, arquivo, mimetype, true);
 
   return {
     path,

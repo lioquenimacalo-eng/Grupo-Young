@@ -35,6 +35,43 @@ app.register(Multipart, {
   },
 });
 
+
+
+import {
+  FastifyError,
+  FastifyRequest,
+  FastifyReply,
+} from "fastify";
+
+app.setErrorHandler(
+  (
+    error: FastifyError,
+    request: FastifyRequest,
+    reply: FastifyReply
+  ) => {
+    console.error("\n========== FASTIFY ERROR ==========");
+
+    console.error("URL:", request.url);
+    console.error("Método:", request.method);
+    console.error("Código:", error.code);
+    console.error("Mensagem:", error.message);
+    console.error("Stack:", error.stack);
+
+    console.dir(error, {
+      depth: null,
+      colors: true,
+    });
+
+    console.error("==================================\n");
+
+    return reply.status(error.statusCode || 500).send({
+      message: error.message,
+      code: error.code,
+    });
+  }
+);
+
+
 app.register(fastifyCors, {
   origin: "*",
   methods: ["GET", "POST", "PUT", "DELETE"],
