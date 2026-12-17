@@ -75,11 +75,14 @@ model Interesse {
   imovelId Int
   imovel Imoveis @relation(fields: [imovelId], references: [idImovel],onDelete: Cascade)
   observacoes Observacoes 
+  dataVisita  DateTime?
   dataInteresse DateTime
 }
 
+
+
 enum MensageStatus {
-  LIDA
+  LIDA 
   ENTREGUE
 }
 

@@ -43,6 +43,7 @@ export type InteresseMinAggregateOutputType = {
   leadId: number | null
   imovelId: number | null
   observacoes: $Enums.Observacoes | null
+  dataVisita: Date | null
   dataInteresse: Date | null
 }
 
@@ -51,6 +52,7 @@ export type InteresseMaxAggregateOutputType = {
   leadId: number | null
   imovelId: number | null
   observacoes: $Enums.Observacoes | null
+  dataVisita: Date | null
   dataInteresse: Date | null
 }
 
@@ -59,6 +61,7 @@ export type InteresseCountAggregateOutputType = {
   leadId: number
   imovelId: number
   observacoes: number
+  dataVisita: number
   dataInteresse: number
   _all: number
 }
@@ -81,6 +84,7 @@ export type InteresseMinAggregateInputType = {
   leadId?: true
   imovelId?: true
   observacoes?: true
+  dataVisita?: true
   dataInteresse?: true
 }
 
@@ -89,6 +93,7 @@ export type InteresseMaxAggregateInputType = {
   leadId?: true
   imovelId?: true
   observacoes?: true
+  dataVisita?: true
   dataInteresse?: true
 }
 
@@ -97,6 +102,7 @@ export type InteresseCountAggregateInputType = {
   leadId?: true
   imovelId?: true
   observacoes?: true
+  dataVisita?: true
   dataInteresse?: true
   _all?: true
 }
@@ -192,6 +198,7 @@ export type InteresseGroupByOutputType = {
   leadId: number
   imovelId: number
   observacoes: $Enums.Observacoes
+  dataVisita: Date | null
   dataInteresse: Date
   _count: InteresseCountAggregateOutputType | null
   _avg: InteresseAvgAggregateOutputType | null
@@ -223,6 +230,7 @@ export type InteresseWhereInput = {
   leadId?: Prisma.IntFilter<"Interesse"> | number
   imovelId?: Prisma.IntFilter<"Interesse"> | number
   observacoes?: Prisma.EnumObservacoesFilter<"Interesse"> | $Enums.Observacoes
+  dataVisita?: Prisma.DateTimeNullableFilter<"Interesse"> | Date | string | null
   dataInteresse?: Prisma.DateTimeFilter<"Interesse"> | Date | string
   lead?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   imovel?: Prisma.XOR<Prisma.ImoveisScalarRelationFilter, Prisma.ImoveisWhereInput>
@@ -233,6 +241,7 @@ export type InteresseOrderByWithRelationInput = {
   leadId?: Prisma.SortOrder
   imovelId?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  dataVisita?: Prisma.SortOrderInput | Prisma.SortOrder
   dataInteresse?: Prisma.SortOrder
   lead?: Prisma.UserOrderByWithRelationInput
   imovel?: Prisma.ImoveisOrderByWithRelationInput
@@ -246,6 +255,7 @@ export type InteresseWhereUniqueInput = Prisma.AtLeast<{
   leadId?: Prisma.IntFilter<"Interesse"> | number
   imovelId?: Prisma.IntFilter<"Interesse"> | number
   observacoes?: Prisma.EnumObservacoesFilter<"Interesse"> | $Enums.Observacoes
+  dataVisita?: Prisma.DateTimeNullableFilter<"Interesse"> | Date | string | null
   dataInteresse?: Prisma.DateTimeFilter<"Interesse"> | Date | string
   lead?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   imovel?: Prisma.XOR<Prisma.ImoveisScalarRelationFilter, Prisma.ImoveisWhereInput>
@@ -256,6 +266,7 @@ export type InteresseOrderByWithAggregationInput = {
   leadId?: Prisma.SortOrder
   imovelId?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  dataVisita?: Prisma.SortOrderInput | Prisma.SortOrder
   dataInteresse?: Prisma.SortOrder
   _count?: Prisma.InteresseCountOrderByAggregateInput
   _avg?: Prisma.InteresseAvgOrderByAggregateInput
@@ -272,11 +283,13 @@ export type InteresseScalarWhereWithAggregatesInput = {
   leadId?: Prisma.IntWithAggregatesFilter<"Interesse"> | number
   imovelId?: Prisma.IntWithAggregatesFilter<"Interesse"> | number
   observacoes?: Prisma.EnumObservacoesWithAggregatesFilter<"Interesse"> | $Enums.Observacoes
+  dataVisita?: Prisma.DateTimeNullableWithAggregatesFilter<"Interesse"> | Date | string | null
   dataInteresse?: Prisma.DateTimeWithAggregatesFilter<"Interesse"> | Date | string
 }
 
 export type InteresseCreateInput = {
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
   lead: Prisma.UserCreateNestedOneWithoutInteressesInput
   imovel: Prisma.ImoveisCreateNestedOneWithoutInteressesInput
@@ -287,11 +300,13 @@ export type InteresseUncheckedCreateInput = {
   leadId: number
   imovelId: number
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
 }
 
 export type InteresseUpdateInput = {
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.UserUpdateOneRequiredWithoutInteressesNestedInput
   imovel?: Prisma.ImoveisUpdateOneRequiredWithoutInteressesNestedInput
@@ -302,6 +317,7 @@ export type InteresseUncheckedUpdateInput = {
   leadId?: Prisma.IntFieldUpdateOperationsInput | number
   imovelId?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -310,11 +326,13 @@ export type InteresseCreateManyInput = {
   leadId: number
   imovelId: number
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
 }
 
 export type InteresseUpdateManyMutationInput = {
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -323,6 +341,7 @@ export type InteresseUncheckedUpdateManyInput = {
   leadId?: Prisma.IntFieldUpdateOperationsInput | number
   imovelId?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -341,6 +360,7 @@ export type InteresseCountOrderByAggregateInput = {
   leadId?: Prisma.SortOrder
   imovelId?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  dataVisita?: Prisma.SortOrder
   dataInteresse?: Prisma.SortOrder
 }
 
@@ -355,6 +375,7 @@ export type InteresseMaxOrderByAggregateInput = {
   leadId?: Prisma.SortOrder
   imovelId?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  dataVisita?: Prisma.SortOrder
   dataInteresse?: Prisma.SortOrder
 }
 
@@ -363,6 +384,7 @@ export type InteresseMinOrderByAggregateInput = {
   leadId?: Prisma.SortOrder
   imovelId?: Prisma.SortOrder
   observacoes?: Prisma.SortOrder
+  dataVisita?: Prisma.SortOrder
   dataInteresse?: Prisma.SortOrder
 }
 
@@ -460,8 +482,13 @@ export type EnumObservacoesFieldUpdateOperationsInput = {
   set?: $Enums.Observacoes
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type InteresseCreateWithoutLeadInput = {
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
   imovel: Prisma.ImoveisCreateNestedOneWithoutInteressesInput
 }
@@ -470,6 +497,7 @@ export type InteresseUncheckedCreateWithoutLeadInput = {
   idInteresse?: number
   imovelId: number
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
 }
 
@@ -507,11 +535,13 @@ export type InteresseScalarWhereInput = {
   leadId?: Prisma.IntFilter<"Interesse"> | number
   imovelId?: Prisma.IntFilter<"Interesse"> | number
   observacoes?: Prisma.EnumObservacoesFilter<"Interesse"> | $Enums.Observacoes
+  dataVisita?: Prisma.DateTimeNullableFilter<"Interesse"> | Date | string | null
   dataInteresse?: Prisma.DateTimeFilter<"Interesse"> | Date | string
 }
 
 export type InteresseCreateWithoutImovelInput = {
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
   lead: Prisma.UserCreateNestedOneWithoutInteressesInput
 }
@@ -520,6 +550,7 @@ export type InteresseUncheckedCreateWithoutImovelInput = {
   idInteresse?: number
   leadId: number
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
 }
 
@@ -553,11 +584,13 @@ export type InteresseCreateManyLeadInput = {
   idInteresse?: number
   imovelId: number
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
 }
 
 export type InteresseUpdateWithoutLeadInput = {
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   imovel?: Prisma.ImoveisUpdateOneRequiredWithoutInteressesNestedInput
 }
@@ -566,6 +599,7 @@ export type InteresseUncheckedUpdateWithoutLeadInput = {
   idInteresse?: Prisma.IntFieldUpdateOperationsInput | number
   imovelId?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -573,6 +607,7 @@ export type InteresseUncheckedUpdateManyWithoutLeadInput = {
   idInteresse?: Prisma.IntFieldUpdateOperationsInput | number
   imovelId?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -580,11 +615,13 @@ export type InteresseCreateManyImovelInput = {
   idInteresse?: number
   leadId: number
   observacoes: $Enums.Observacoes
+  dataVisita?: Date | string | null
   dataInteresse: Date | string
 }
 
 export type InteresseUpdateWithoutImovelInput = {
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lead?: Prisma.UserUpdateOneRequiredWithoutInteressesNestedInput
 }
@@ -593,6 +630,7 @@ export type InteresseUncheckedUpdateWithoutImovelInput = {
   idInteresse?: Prisma.IntFieldUpdateOperationsInput | number
   leadId?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -600,6 +638,7 @@ export type InteresseUncheckedUpdateManyWithoutImovelInput = {
   idInteresse?: Prisma.IntFieldUpdateOperationsInput | number
   leadId?: Prisma.IntFieldUpdateOperationsInput | number
   observacoes?: Prisma.EnumObservacoesFieldUpdateOperationsInput | $Enums.Observacoes
+  dataVisita?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   dataInteresse?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -610,6 +649,7 @@ export type InteresseSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   leadId?: boolean
   imovelId?: boolean
   observacoes?: boolean
+  dataVisita?: boolean
   dataInteresse?: boolean
   lead?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   imovel?: boolean | Prisma.ImoveisDefaultArgs<ExtArgs>
@@ -622,10 +662,11 @@ export type InteresseSelectScalar = {
   leadId?: boolean
   imovelId?: boolean
   observacoes?: boolean
+  dataVisita?: boolean
   dataInteresse?: boolean
 }
 
-export type InteresseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idInteresse" | "leadId" | "imovelId" | "observacoes" | "dataInteresse", ExtArgs["result"]["interesse"]>
+export type InteresseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"idInteresse" | "leadId" | "imovelId" | "observacoes" | "dataVisita" | "dataInteresse", ExtArgs["result"]["interesse"]>
 export type InteresseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lead?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   imovel?: boolean | Prisma.ImoveisDefaultArgs<ExtArgs>
@@ -642,6 +683,7 @@ export type $InteressePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     leadId: number
     imovelId: number
     observacoes: $Enums.Observacoes
+    dataVisita: Date | null
     dataInteresse: Date
   }, ExtArgs["result"]["interesse"]>
   composites: {}
@@ -1018,6 +1060,7 @@ export interface InteresseFieldRefs {
   readonly leadId: Prisma.FieldRef<"Interesse", 'Int'>
   readonly imovelId: Prisma.FieldRef<"Interesse", 'Int'>
   readonly observacoes: Prisma.FieldRef<"Interesse", 'Observacoes'>
+  readonly dataVisita: Prisma.FieldRef<"Interesse", 'DateTime'>
   readonly dataInteresse: Prisma.FieldRef<"Interesse", 'DateTime'>
 }
     

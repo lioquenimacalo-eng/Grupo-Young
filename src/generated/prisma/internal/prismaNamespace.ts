@@ -842,6 +842,7 @@ export const InteresseScalarFieldEnum = {
   leadId: 'leadId',
   imovelId: 'imovelId',
   observacoes: 'observacoes',
+  dataVisita: 'dataVisita',
   dataInteresse: 'dataInteresse'
 } as const
 
