@@ -79,6 +79,12 @@ model Interesse {
   dataInteresse DateTime
 }
 
+model VerificationCode {
+  id        Int    @id @default(autoincrement())
+  code      String  
+  email     String    
+  expiresAt DateTime
+}
 
 
 enum MensageStatus {

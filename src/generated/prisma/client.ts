@@ -64,3 +64,8 @@ export type Mensagem = Prisma.MensagemModel
  * 
  */
 export type Interesse = Prisma.InteresseModel
+/**
+ * Model VerificationCode
+ * 
+ */
+export type VerificationCode = Prisma.VerificationCodeModel

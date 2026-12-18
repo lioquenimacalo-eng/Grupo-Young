@@ -55,7 +55,8 @@ export const ModelName = {
   Imoveis: 'Imoveis',
   Arquivo: 'Arquivo',
   Mensagem: 'Mensagem',
-  Interesse: 'Interesse'
+  Interesse: 'Interesse',
+  VerificationCode: 'VerificationCode'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -146,6 +147,16 @@ export const InteresseScalarFieldEnum = {
 export type InteresseScalarFieldEnum = (typeof InteresseScalarFieldEnum)[keyof typeof InteresseScalarFieldEnum]
 
 
+export const VerificationCodeScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  email: 'email',
+  expiresAt: 'expiresAt'
+} as const
+
+export type VerificationCodeScalarFieldEnum = (typeof VerificationCodeScalarFieldEnum)[keyof typeof VerificationCodeScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -195,4 +206,12 @@ export const MensagemOrderByRelevanceFieldEnum = {
 } as const
 
 export type MensagemOrderByRelevanceFieldEnum = (typeof MensagemOrderByRelevanceFieldEnum)[keyof typeof MensagemOrderByRelevanceFieldEnum]
+
+
+export const VerificationCodeOrderByRelevanceFieldEnum = {
+  code: 'code',
+  email: 'email'
+} as const
+
+export type VerificationCodeOrderByRelevanceFieldEnum = (typeof VerificationCodeOrderByRelevanceFieldEnum)[keyof typeof VerificationCodeOrderByRelevanceFieldEnum]
 

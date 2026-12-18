@@ -1,12 +1,20 @@
 import nodemailer from "nodemailer";
+import { verification_codes } from "@repository/verifiCodes";
 
 export interface senhaAgente {
   senha: String;
 }
 
+
+export interface senhaAgente  {
+  senha: String
+}
+
+
 export class enviarEmail {
   private mensage!: string;
   private assunto!: string;
+  private codes: verification_codes = new verification_codes();
 
   public async sendMail(email: string, accao: string, assunto: string) {
     try {
@@ -19,10 +27,8 @@ export class enviarEmail {
         this.assunto = "Actualizar senha";
         this.mensage = `<h1 style="font-weight:normal;">Seu codigo de confirmação para alterar a sua senha <strong>${codigo}</strong></h1>`;
       } else if (accao === "Leads") {
-
         this.mensage = `<h1 style="font-weight:normal;"> ${assunto} <strong> ${email} </strong> </h1>`;
       } else if (accao === "Parceiros") {
-    
         this.mensage = `<h1 style="font-weight:normal;"> ${assunto} <strong> ${email} </strong> </h1>`;
       }
 
@@ -64,5 +70,4 @@ export class enviarEmail {
 
     return OTP;
   }
-
 }
